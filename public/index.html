@@ -9,15 +9,17 @@
   <p>只收純網頁、不用登入、沒有自己後端的遊戲。</p>
   <form id="submit">
     <label>遊戲網址（https）<input name="url" type="url" required maxlength="500" placeholder="https://"></label>
-    <label>名稱<input name="title" required maxlength="30"></label>
-    <label>一句介紹<input name="summary" required maxlength="60"></label>
+    <details><summary>選填（不填自動帶入）</summary>
+    <label>名稱<input name="title" maxlength="30"></label>
+    <label>一句介紹<input name="summary" maxlength="60"></label>
     <label>分類<select name="category">
-      <option>動作</option><option>益智</option><option>策略</option><option>休閒</option><option>角色扮演</option><option>其他</option>
+      <option value="">不選</option><option>動作</option><option>益智</option><option>策略</option><option>休閒</option><option>角色扮演</option><option>其他</option>
     </select></label>
     <label>分級<select name="age">
-      <option>普</option><option>護</option><option>輔12</option><option>輔15</option>
+      <option value="">不選（暫定輔12）</option><option>普</option><option>護</option><option>輔12</option><option>輔15</option>
     </select></label>
-    <label>封面（JPG／PNG／WebP，1 MB 內）<input name="cover" type="file" required accept="image/png,image/jpeg,image/webp"></label>
+    <label>封面（JPG／PNG／WebP，1 MB 內）<input name="cover" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    </details>
     <label class="check"><input name="agree" type="checkbox" value="yes" required>
       我有權上架並授權展示；內容不含色情、仇恨、血腥暴力、賭博、侵權、惡意程式或遊戲內付款。</label>
     <button>取得驗證碼</button>

@@ -1,7 +1,7 @@
 import type { Env } from '../index';
 import { runChecks } from '../lib/checks.ts';
 import { allow } from '../lib/ratelimit';
-import { FetchError, parsePublicUrl } from '../lib/safeFetch.ts';
+import { FetchError, parsePublicUrl, safeFetch } from '../lib/safeFetch.ts';
 import { MAX_COVER_BYTES, sniffImage } from '../lib/upload.ts';
 
 const CATEGORIES = ['動作', '益智', '策略', '休閒', '角色扮演', '其他'];
@@ -15,9 +15,26 @@ const TOKEN_LENGTH = 12;
 const TOKEN_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // gitleaks:allow（字元表，不是金鑰）
 const TOKEN_TTL_MS = 3 * 24 * 60 * 60 * 1000;
 const SUBMITS_PER_HOUR = 5;
+const MAX_TITLE_PAGE_BYTES = 5 * 1024 * 1024;
+// 作者沒填時用的值；分級取保守值
+const DEFAULT_CATEGORY = '其他';
+const DEFAULT_AGE = '輔12';
+const DEFAULT_COVER = '/default-cover.png';
 const VERIFIES_PER_HOUR = 10;
 
 const fail = (error: string, status = 400) => Response.json({ error }, { status });
+
+/** 沒填名稱時用網頁的 <title>，抓不到就用網域。 */
+async function pageTitle(url: URL): Promise<string> {
+  try {
+    const page = await safeFetch(url, MAX_TITLE_PAGE_BYTES, 3);
+    const found = new TextDecoder().decode(page.body).match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim();
+    if (found) return found.slice(0, MAX_TITLE);
+  } catch {
+    // 打不開的頁面會在驗證時被擋下
+  }
+  return url.hostname.slice(0, MAX_TITLE);
+}
 
 function newToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(TOKEN_LENGTH));
@@ -37,12 +54,12 @@ export async function submit(request: Request, env: Env): Promise<Response> {
   };
 
   if (text('agree') !== 'yes') return fail('請勾選授權與上架條款');
-  const title = text('title');
+  let title = text('title');
   const summary = text('summary');
-  const category = text('category');
-  const age = text('age');
-  if (!title || title.length > MAX_TITLE) return fail(`名稱需 1 到 ${MAX_TITLE} 字`);
-  if (!summary || summary.length > MAX_SUMMARY) return fail(`介紹需 1 到 ${MAX_SUMMARY} 字`);
+  const category = text('category') || DEFAULT_CATEGORY;
+  const age = text('age') || DEFAULT_AGE;
+  if (title.length > MAX_TITLE) return fail(`名稱最多 ${MAX_TITLE} 字`);
+  if (summary.length > MAX_SUMMARY) return fail(`介紹最多 ${MAX_SUMMARY} 字`);
   if (!CATEGORIES.includes(category)) return fail('分類不對');
   if (!AGES.includes(age)) return fail('分級不對');
 
@@ -54,8 +71,10 @@ export async function submit(request: Request, env: Env): Promise<Response> {
   }
 
   const cover = form.get('cover') as unknown as File | string | null;
-  if (!cover || typeof cover === 'string' || cover.size > MAX_COVER_BYTES) return fail('請上傳 1 MB 以內的封面');
-  const bytes = new Uint8Array(await cover.arrayBuffer());
+  const uploaded = cover && typeof cover !== 'string' && cover.size > 0 ? cover : null;
+  if (uploaded && uploaded.size > MAX_COVER_BYTES) return fail('封面請小於 1 MB');
+  const source = uploaded ?? (await env.ASSETS.fetch(new URL(DEFAULT_COVER, request.url)));
+  const bytes = new Uint8Array(await source.arrayBuffer());
   const image = sniffImage(bytes);
   if (!image) return fail('封面只收 JPG、PNG、WebP');
 
@@ -63,6 +82,8 @@ export async function submit(request: Request, env: Env): Promise<Response> {
     .bind(url.toString())
     .first();
   if (taken) return fail('這個網址已經提交過', 409);
+
+  if (!title) title = await pageTitle(url);
 
   const id = crypto.randomUUID();
   const coverKey = `${id}.${image.ext}`;

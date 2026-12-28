@@ -6,6 +6,7 @@ import { click, getCover, listGames, report } from './routes/public';
 export interface Env {
   DB: D1Database;
   COVERS: R2Bucket;
+  ASSETS: Fetcher;
   IP_HASH_SALT: string;
   ADMIN_PASSWORD: string;
   SESSION_SECRET: string;

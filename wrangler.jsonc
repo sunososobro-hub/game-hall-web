@@ -7,7 +7,7 @@
   "compatibility_flags": ["global_fetch_strictly_public"],
   // 密鑰 IP_HASH_SALT、ADMIN_PASSWORD、SESSION_SECRET 在 Cloudflare 後台設定；沒設定時後台與送件停用
   "triggers": { "crons": ["*/15 * * * *"] },
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
     {
       "binding": "DB",
