@@ -1,7 +1,7 @@
 import { FetchError, safeFetch } from './safeFetch.ts';
 
 export const VERIFY_FILE = 'game-verify.txt';
-const MAX_PAGE_BYTES = 5 * 1024 * 1024;
+const MAX_PAGE_BYTES = 10 * 1024 * 1024;
 const MAX_VERIFY_BYTES = 1024;
 const MAX_PAGE_REDIRECTS = 3;
 

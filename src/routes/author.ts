@@ -15,7 +15,7 @@ const TOKEN_LENGTH = 12;
 const TOKEN_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // gitleaks:allow（字元表，不是金鑰）
 const TOKEN_TTL_MS = 3 * 24 * 60 * 60 * 1000;
 const SUBMITS_PER_HOUR = 5;
-const MAX_TITLE_PAGE_BYTES = 5 * 1024 * 1024;
+const MAX_TITLE_PAGE_BYTES = 10 * 1024 * 1024;
 // 作者沒填時用的值；分級取保守值
 const DEFAULT_CATEGORY = '其他';
 const DEFAULT_AGE = '輔12';
