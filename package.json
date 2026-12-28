@@ -8,6 +8,7 @@
     "db:local": "wrangler d1 migrations apply game-hall --local",
     "db:remote": "wrangler d1 migrations apply game-hall --remote",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

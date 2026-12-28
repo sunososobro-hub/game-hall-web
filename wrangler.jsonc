@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   // 讓 Worker 能抓同帳號或同網域上的遊戲網址
   "compatibility_flags": ["global_fetch_strictly_public"],
+  // 缺了會擋部署
+  "secrets": { "required": ["IP_HASH_SALT"] },
   "assets": { "directory": "./public" },
   "d1_databases": [
     {

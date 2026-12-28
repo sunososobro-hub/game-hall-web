@@ -2,12 +2,14 @@
 
 VenGame 的作者網頁、後台與 API（Cloudflare Workers + D1 + R2）。
 
-目前進度：資料表、遊戲清單 API、封面讀取。提交、驗證、後台尚未完成。
+目前進度：遊戲清單、作者提交與驗證。後台審核、檢舉、每日重查尚未完成。
 
 ## 本機執行
 
 ```bash
 npm install
+cp .env.example .env               # IP_HASH_SALT 填任意長亂數
+npm test
 npm run db:local
 npm run dev
 curl http://localhost:8787/api/games
@@ -20,6 +22,7 @@ npx wrangler login
 npx wrangler d1 create game-hall      # 把回傳的 id 填進 wrangler.jsonc
 npx wrangler r2 bucket create game-hall-covers
 npm run db:remote
+npx wrangler secret put IP_HASH_SALT
 npm run deploy
 ```
 
