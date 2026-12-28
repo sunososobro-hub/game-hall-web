@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "game-hall-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // 讓 Worker 能抓同帳號或同網域上的遊戲網址
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": { "directory": "./public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "game-hall",
+      // 部署前換成 `npx wrangler d1 create game-hall` 給的 id
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "COVERS", "bucket_name": "game-hall-covers" }]
+}
