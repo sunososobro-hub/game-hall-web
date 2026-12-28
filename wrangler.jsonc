@@ -6,7 +6,8 @@
   // 讓 Worker 能抓同帳號或同網域上的遊戲網址
   "compatibility_flags": ["global_fetch_strictly_public"],
   // 缺了會擋部署
-  "secrets": { "required": ["IP_HASH_SALT"] },
+  "secrets": { "required": ["IP_HASH_SALT", "ADMIN_PASSWORD", "SESSION_SECRET"] },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "assets": { "directory": "./public" },
   "d1_databases": [
     {
