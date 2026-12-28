@@ -5,16 +5,14 @@
   "compatibility_date": "2026-12-01",
   // 讓 Worker 能抓同帳號或同網域上的遊戲網址
   "compatibility_flags": ["global_fetch_strictly_public"],
-  // 缺了會擋部署
-  "secrets": { "required": ["IP_HASH_SALT", "ADMIN_PASSWORD", "SESSION_SECRET"] },
+  // 密鑰 IP_HASH_SALT、ADMIN_PASSWORD、SESSION_SECRET 在 Cloudflare 後台設定；沒設定時後台與送件停用
   "triggers": { "crons": ["*/15 * * * *"] },
   "assets": { "directory": "./public" },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "game-hall",
-      // 部署前換成 `npx wrangler d1 create game-hall` 給的 id
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d72fe76e-5d28-47b8-888f-0dc6f53ab2c2",
       "migrations_dir": "migrations"
     }
   ],
