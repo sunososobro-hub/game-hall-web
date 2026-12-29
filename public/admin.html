@@ -7,7 +7,17 @@
 <main>
   <h1>VenGame 後台</h1>
   <form id="login"><label>密碼<input name="password" type="password" required></label><button>登入</button></form>
-  <section id="panel" hidden><h2>檢舉</h2><ul id="reports"></ul><h2>遊戲</h2><ul id="games"></ul></section>
+  <section id="panel" hidden><h2>代上架</h2>
+  <form id="add">
+    <label>遊戲網址<input name="url" type="url" required maxlength="500" placeholder="https://"></label>
+    <label>名稱（可不填）<input name="title" maxlength="30"></label>
+    <label>分類<select name="category"><option>其他</option><option>動作</option><option>益智</option><option>策略</option><option>休閒</option><option>角色扮演</option></select></label>
+    <label>分級<select name="age"><option>輔12</option><option>普</option><option>護</option><option>輔15</option></select></label>
+    <label>封面（可不傳）<input name="cover" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <label><input name="consent" type="checkbox" value="yes" required> 作者已同意收錄</label>
+    <button>直接上架</button>
+  </form>
+  <h2>檢舉</h2><ul id="reports"></ul><h2>遊戲</h2><ul id="games"></ul></section>
   <p id="message" role="status"></p>
 </main>
 <script src="/admin.js"></script>

@@ -4,10 +4,10 @@ import { allow } from '../lib/ratelimit';
 import { FetchError, parsePublicUrl, safeFetch } from '../lib/safeFetch.ts';
 import { MAX_COVER_BYTES, sniffImage } from '../lib/upload.ts';
 
-const CATEGORIES = ['動作', '益智', '策略', '休閒', '角色扮演', '其他'];
-const AGES = ['普', '護', '輔12', '輔15'];
+export const CATEGORIES = ['動作', '益智', '策略', '休閒', '角色扮演', '其他'];
+export const AGES = ['普', '護', '輔12', '輔15'];
 const TERMS_VERSION = '1';
-const MAX_TITLE = 30;
+export const MAX_TITLE = 30;
 const MAX_SUMMARY = 60;
 const MAX_FORM_BYTES = MAX_COVER_BYTES + 64 * 1024;
 const TOKEN_LENGTH = 12;
@@ -17,15 +17,15 @@ const TOKEN_TTL_MS = 3 * 24 * 60 * 60 * 1000;
 const SUBMITS_PER_HOUR = 5;
 const MAX_TITLE_PAGE_BYTES = 10 * 1024 * 1024;
 // 作者沒填時用的值；分級取保守值
-const DEFAULT_CATEGORY = '其他';
-const DEFAULT_AGE = '輔12';
-const DEFAULT_COVER = '/default-cover.png';
+export const DEFAULT_CATEGORY = '其他';
+export const DEFAULT_AGE = '輔12';
+export const DEFAULT_COVER = '/default-cover.png';
 const VERIFIES_PER_HOUR = 10;
 
 const fail = (error: string, status = 400) => Response.json({ error }, { status });
 
 /** 沒填名稱時用網頁的 <title>，抓不到就用網域。 */
-async function pageTitle(url: URL): Promise<string> {
+export async function pageTitle(url: URL): Promise<string> {
   try {
     const page = await safeFetch(url, MAX_TITLE_PAGE_BYTES, 3);
     const found = new TextDecoder().decode(page.body).match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim();

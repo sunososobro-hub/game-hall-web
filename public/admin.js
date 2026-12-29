@@ -59,6 +59,22 @@ async function load() {
   }
 }
 
+byId('add').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.target;
+  byId('message').textContent = '上架中…';
+  try {
+    const response = await fetch('/admin/games', { method: 'POST', body: new FormData(form) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || '發生錯誤');
+    form.reset();
+    await load();
+    byId('message').textContent = '上架好了';
+  } catch (error) {
+    byId('message').textContent = error.message;
+  }
+});
+
 byId('login').addEventListener('submit', async (event) => {
   event.preventDefault();
   try {

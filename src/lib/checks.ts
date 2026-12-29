@@ -17,7 +17,7 @@ const failure = (name: string, error: unknown): Check => ({
   message: error instanceof FetchError ? error.message : '檢查失敗',
 });
 
-/** 先檢查入口頁，再抓同一層的驗證檔。 */
+/** 先檢查入口頁，再抓同一層的驗證檔。token 空字串＝管理者代上架，不查驗證檔。 */
 export async function runChecks(gameUrl: URL, token: string): Promise<Check[]> {
   let pageUrl: URL;
   try {
@@ -30,6 +30,7 @@ export async function runChecks(gameUrl: URL, token: string): Promise<Check[]> {
     return [failure('遊戲頁面', error)];
   }
   const checks: Check[] = [{ name: '遊戲頁面', ok: true, message: '打得開' }];
+  if (!token) return checks;
   try {
     const file = await safeFetch(new URL(VERIFY_FILE, pageUrl), MAX_VERIFY_BYTES, 0);
     const matched = new TextDecoder().decode(file.body).trim() === token;
